@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Exports;
+
+use App\Models\User;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Illuminate\Contracts\Queue\ShouldQueue;
+
+class UsersExport implements FromCollection, WithHeadings
+// , ShouldQueue
+{
+    /**
+    * @return \Illuminate\Support\Collection
+    */
+    public function collection()
+    {
+        return User::select("id", "name", "email")->get();
+    }
+
+    /**
+     * Write code on Method
+     *
+     * @return response()
+     */
+    public function headings(): array
+    {
+        return ["ID", "Name", "Email"];
+    }
+}
